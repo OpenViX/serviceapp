@@ -7,7 +7,9 @@
 #include <lib/python/connections.h>
 
 
+#include <atomic>
 #include <map>
+#include <stdint.h>
 #include <string>
 #include "cJSON/cJSON.h"
 #include "myconsole.h"
@@ -126,6 +128,8 @@ public:
 	virtual int sendSeekRelative(int seconds){ return -1;}
 	// speed > 1 winds forwards, < 0 backwards
 	virtual int sendFastForward(int speed){ return -1;}
+	// compressed bytes of the selected video / audio track so far, for the live bitrate
+	virtual int sendUpdateBitrate(){ return -1;}
 };
 
 
@@ -151,6 +155,8 @@ public:
 	virtual void recvErrorMessage(errorMessage&){};
 	// winding reached the start (direction < 0) or the end
 	virtual void recvWindEnd(int direction){};
+	// byte counters of the selected video / audio track, -1 = no such track
+	virtual void recvBitrate(int64_t videoBytes, int64_t audioBytes){};
 };
 
 
@@ -182,6 +188,7 @@ protected:
 	void recvSeekRelative(int status, int seconds){pCallback->recvSeekRelative(status, seconds);};
 	void recvErrorMessage(errorMessage& message){pCallback->recvErrorMessage(message);};
 	void recvWindEnd(int direction){pCallback->recvWindEnd(direction);};
+	void recvBitrate(int64_t videoBytes, int64_t audioBytes){pCallback->recvBitrate(videoBytes, audioBytes);};
 public:
 	virtual ~BasePlayer(){}
 
@@ -267,6 +274,15 @@ class PlayerBackend: public sigc::trackable, public eThread, public eMainloop, p
 	unsigned int mTimerDelay;
 	unsigned int mAudioChannelsCheckCounter;
 
+	/* live bitrate in kbit/s from the player's byte counters, -1 = not
+	 * available; read by getInfo() in the main thread */
+	std::atomic<int> mVideoKbps;
+	std::atomic<int> mAudioKbps;
+	int64_t mBitrateLastVideoBytes;
+	int64_t mBitrateLastAudioBytes;
+	int64_t mBitrateLastMs;
+	unsigned int mBitrateCheckCounter;
+
 	eSingleLock mSubLock;
 
 	pthread_mutex_t mWaitMutex;
@@ -306,6 +322,7 @@ class PlayerBackend: public sigc::trackable, public eThread, public eMainloop, p
 	void recvErrorMessage(errorMessage& message){pErrorMessage = new errorMessage(message);};
 	void recvSubtitleMessage(subtitleMessage& sub);
 	void recvWindEnd(int direction){mMessageMain.send(Message(direction < 0 ? Message::windStart : Message::windEnd));}
+	void recvBitrate(int64_t videoBytes, int64_t audioBytes);
 
 public:
 	PlayerBackend(BasePlayer* extplayer):
@@ -323,6 +340,12 @@ public:
 		mMessageThread(this, 1),
 		mTimerDelay(100), // updated play position timer
 		mAudioChannelsCheckCounter(0),
+		mVideoKbps(-1),
+		mAudioKbps(-1),
+		mBitrateLastVideoBytes(-1),
+		mBitrateLastAudioBytes(-1),
+		mBitrateLastMs(0),
+		mBitrateCheckCounter(0),
 		mWaitForUpdate(false),
 		mWaitForStop(false)
 
@@ -372,6 +395,8 @@ public:
 	int subtitleGetTrackInfo(subtitleStream& trackInfo, int trackId);
 	int subtitleGetCurrentTrackNum();
 	int videoGetTrackInfo(videoStream& trackInfo, int trackId);
+	int getVideoBitrate(){ return mVideoKbps; }
+	int getAudioBitrate(){ return mAudioKbps; }
 	void setDebug(bool debug){mDebug = debug;}
 
 	PSignal1<void,int> gotPlayerMessage;

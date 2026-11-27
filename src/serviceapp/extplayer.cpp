@@ -239,6 +239,47 @@ void PlayerBackend::_updatePosition()
 		eDebug("[DIAG] PlayerBackend::_updatePosition - sending periodic ac poll");
 		pPlayer->sendUpdateAudioTrackCurrent();
 	}
+
+	/* byte counters for the live bitrate once a second, as the bitrate
+	 * converter polls it; a player without them does not answer */
+	if (++mBitrateCheckCounter >= 10)
+	{
+		mBitrateCheckCounter = 0;
+		pPlayer->sendUpdateBitrate();
+	}
+}
+
+static int64_t monotonicMs()
+{
+	struct timespec ts;
+	clock_gettime(CLOCK_MONOTONIC, &ts);
+	return (int64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
+}
+
+/* kbit/s between two readings of a counter that wraps at 2^32 */
+static int bitrateKbps(int64_t bytes, int64_t lastBytes, int64_t ms)
+{
+	if (bytes < 0)
+		return -1;	// no such track
+	if (lastBytes < 0)
+		return 0;	// counting has just started
+	return (int)((((uint64_t)bytes - (uint64_t)lastBytes) & 0xffffffffULL) * 8 / ms);
+}
+
+void PlayerBackend::recvBitrate(int64_t videoBytes, int64_t audioBytes)
+{
+	const int64_t now = monotonicMs();
+	if (mBitrateLastMs)
+	{
+		const int64_t ms = now - mBitrateLastMs;
+		if (ms < 500)
+			return;
+		mVideoKbps = bitrateKbps(videoBytes, mBitrateLastVideoBytes, ms);
+		mAudioKbps = bitrateKbps(audioBytes, mBitrateLastAudioBytes, ms);
+	}
+	mBitrateLastMs = now;
+	mBitrateLastVideoBytes = videoBytes;
+	mBitrateLastAudioBytes = audioBytes;
 }
 
 int PlayerBackend::start(const std::string& path, const std::map<std::string,std::string>& headers)

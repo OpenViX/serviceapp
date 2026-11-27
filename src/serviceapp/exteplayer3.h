@@ -66,6 +66,7 @@ class ExtEplayer3: public PlayerApp, public BasePlayer
 	int sendUpdatePosition();
 	int sendUpdateAudioTracksList();
 	int sendUpdateAudioTrackCurrent();
+	int sendUpdateBitrate();
 	int sendAudioSelectTrack(int trackId);
 	int sendUpdateSubtitleTracksList();
 	int sendUpdateSubtitleTrackCurrent();

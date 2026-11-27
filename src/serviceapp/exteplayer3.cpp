@@ -280,6 +280,8 @@ int ExtEplayer3::sendUpdatePosition(){ return processSend(std::string("j\n"));}
 int ExtEplayer3::sendUpdateAudioTracksList(){ return processSend(std::string("al\n"));}
 int ExtEplayer3::sendUpdateAudioTrackCurrent(){ return processSend(std::string("ac\n"));}
 
+int ExtEplayer3::sendUpdateBitrate(){ return processSend(std::string("BR\n"));}
+
 int ExtEplayer3::sendAudioSelectTrack(int trackId)
 {
 	std::stringstream sstm;
@@ -363,6 +365,13 @@ void ExtEplayer3::handleJsonOutput(cJSON *json)
 			return;
 		}
 		recvAudioTrackSelected(1, 0);
+	}
+	else if (!strcmp(key, "BR"))
+	{
+		/* exteplayer3 186+: compressed bytes of the selected tracks */
+		cJSON *v = cJSON_GetObjectItem(value, "v");
+		cJSON *a = cJSON_GetObjectItem(value, "a");
+		recvBitrate(v ? (int64_t)v->valuedouble : -1, a ? (int64_t)a->valuedouble : -1);
 	}
 	else if (!strcmp(key, "a_c"))
 	{
