@@ -940,7 +940,9 @@ RESULT eServiceApp::getTrackInfo(iAudioTrackInfo& trackInfo, unsigned int n) {
 	std::map<std::string, std::string> audioReplacements = {{"A_", ""},		  {"EAC3", "AC3+"},		{"MPEG/L3", "AAC"},	 {"IPCM", "AC3"},
 															{"LPCM", "AC3+"}, {"AAC_PLUS", "AAC+"}, {"AAC_LATM", "AAC"}, {"WMA/PRO", "WMA Pro"}};
 
-	if (!desc.empty()) {
+	/* only a codec ID ("A_EAC3") is turned into a name here; a description
+	 * of the player ("Dolby Digital +", "LPCM") is shown as it is */
+	if (!desc.compare(0, 2, "A_")) {
 		for (auto const& x : audioReplacements) {
 			std::string s = x.first;
 			if (desc.length() >= s.length()) {

@@ -321,6 +321,18 @@ void ExtEplayer3::handleProcessStopped(int retval)
 	recvStopped(0);
 }
 
+/* exteplayer3 187+ sends the codec ID in "e" and the description
+ * ("Dolby Digital +", "DTS-HD MA" ...) in "d"; older players sent the
+ * description in "e". */
+static std::string audioDescription(cJSON *track)
+{
+	cJSON *d = cJSON_GetObjectItem(track, "d");
+	if (d && (d->type & 0xff) == cJSON_String && d->valuestring && d->valuestring[0])
+		return d->valuestring;
+	cJSON *e = cJSON_GetObjectItem(track, "e");
+	return (e && (e->type & 0xff) == cJSON_String && e->valuestring) ? e->valuestring : "";
+}
+
 void ExtEplayer3::handleJsonOutput(cJSON *json)
 {
 	if (!json->child)
@@ -377,7 +389,7 @@ void ExtEplayer3::handleJsonOutput(cJSON *json)
 	{
 		audioStream a;
 		a.id = cJSON_GetObjectItem(value, "id")->valueint;
-		a.description = cJSON_GetObjectItem(value, "e")->valuestring;
+		a.description = audioDescription(value);
 		a.language_code = cJSON_GetObjectItem(value, "n")->valuestring;
 		cJSON *channels = cJSON_GetObjectItem(value, "c");
 		a.channels = channels ? channels->valueint : 0;
@@ -391,7 +403,7 @@ void ExtEplayer3::handleJsonOutput(cJSON *json)
 			cJSON *subitem=cJSON_GetArrayItem(value,i);
 			audioStream a;
 			a.id = cJSON_GetObjectItem(subitem, "id")->valueint;
-			a.description = cJSON_GetObjectItem(subitem, "e")->valuestring;
+			a.description = audioDescription(subitem);
 			a.language_code = cJSON_GetObjectItem(subitem, "n")->valuestring;
 			cJSON *channels = cJSON_GetObjectItem(subitem, "c");
 			a.channels = channels ? channels->valueint : 0;
