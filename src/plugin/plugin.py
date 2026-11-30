@@ -70,7 +70,7 @@ for key in list(config_serviceapp.exteplayer3.keys()):
 	config_serviceapp.exteplayer3[key].dts_swdecoding = ConfigYesNo(default=False)
 	config_serviceapp.exteplayer3[key].dts_transcoding = ConfigSelection(default="no", choices=[("no", _("No")), ("ac3", _("Dolby Digital")), ("eac3", _("Dolby Digital +"))])
 	config_serviceapp.exteplayer3[key].truehd_transcoding = ConfigSelection(default="no", choices=[("no", _("No")), ("ac3", _("Dolby Digital")), ("eac3", _("Dolby Digital +"))])
-	config_serviceapp.exteplayer3[key].aac_he_transcoding = ConfigSelection(default="no", choices=[("no", _("No")), ("aaclc", _("AAC-LC"))])
+	config_serviceapp.exteplayer3[key].aac_he_transcoding = ConfigSelection(default="no", choices=[("no", _("No")), ("aaclc", _("Yes"))])
 	config_serviceapp.exteplayer3[key].mp3_swdecoding = ConfigYesNo(default=False)
 	config_serviceapp.exteplayer3[key].wma_swdecoding = ConfigYesNo(default=False)
 	config_serviceapp.exteplayer3[key].lpcm_injecion = ConfigYesNo(default=False)
