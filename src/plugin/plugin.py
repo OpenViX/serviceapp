@@ -472,11 +472,11 @@ def play_gstplayer(session, service, **kwargs):
 
 
 def Plugins(**kwargs):
-	return [
-		PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework"),
-			where=PluginDescriptor.WHERE_MENU, needsRestart=False, fnc=menu),
-		PluginDescriptor(name=_("ServiceApp"), description=_("Play with ServiceExtEplayer3"),
-			where=PluginDescriptor.WHERE_MOVIELIST, needsRestart=False, fnc=play_exteplayer3),
-		PluginDescriptor(name=_("ServiceApp"), description=_("Play with ServiceGstPlayer"),
-			where=PluginDescriptor.WHERE_MOVIELIST, needsRestart=False, fnc=play_gstplayer)
-	]
+    return [
+            PluginDescriptor(name=_("ServiceApp"), description=_("setup player framework"),
+                where=PluginDescriptor.WHERE_MENU, needsRestart=False, fnc=menu),
+            PluginDescriptor(name=_("ServiceApp"), description=_("Play with ExtePlayer3"),
+                where=PluginDescriptor.WHERE_MOVIELIST, needsRestart=False, fnc=play_exteplayer3),
+            PluginDescriptor(name=_("ServiceApp"), description=_("Play with GstPlayer"),
+                where=PluginDescriptor.WHERE_MOVIELIST, needsRestart=False, fnc=play_gstplayer)
+            ]

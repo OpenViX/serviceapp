@@ -1718,9 +1718,8 @@ RESULT eServiceApp::getTrackInfo(iAudioTrackInfo& trackInfo, unsigned int n) {
 			snprintf(buf, sizeof(buf), " %dch", track.channels);
 		desc += buf;
 	}
-	/* track title of the container, e.g. "Commentary", "Audio Description" */
-	if (!track.title.empty())
-		desc += " (" + track.title + ")";
+	/* not the track title of the container: it is mostly the language,
+	 * which the audio selection shows next to the codec already */
 
 	trackInfo.m_description = desc;
 	trackInfo.m_language = track.language_code;
