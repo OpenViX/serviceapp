@@ -1,17 +1,17 @@
 # ServiceApp Italian translation for enigma2
-# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the PACKAGE package.
+# Copyright (C) YEAR the ServiceApp authors
+# This file is distributed under the same license as ServiceApp (GPL-2.0).
 # FIRST AUTHOR: insanity & alexwilmac @vuplus-community.net ( 01-2019 )
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: ServiceApp Italian translation for enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2018-07-28 11:52+0200\n"
+"POT-Creation-Date: 2026-11-27 02:02+0100\n"
 "PO-Revision-Date: 2019-01-24 21:18+0000\n"
 "Last-Translator: insanity-alexwilmac\n"
 "Language-Team: insanity & alexwilmac @vuplus-community.net\n"
-"Language: it_IT\n"
+"Language: it\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -19,69 +19,94 @@ msgstr ""
 "X-Poedit-Basepath: .\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-SearchPath-0: C:/Service APP\n"
 
-#: ../plugin/plugin.py:194
+#, python-format
+msgid "%d millisecond"
+msgid_plural "%d milliseconds"
+msgstr[0] "%d millisecondo"
+msgstr[1] "%d millisecondi"
+
 msgid "AAC software decoding"
 msgstr "Decodifica AAC via software"
 
-#: ../plugin/plugin.py:198
+msgid "AAC-LC"
+msgstr "AAC-LC"
+
 msgid "AC3 software decoding"
 msgstr "Decodifica AC3 via software"
 
-#: ../plugin/plugin.py:220
+msgid "AC3+ Passthrough fix delay"
+msgstr "Ritardo della correzione passthrough AC3+"
+
+msgid "Auto"
+msgstr "Auto"
+
 msgid "Auto select stream"
 msgstr "Selezione automatica del flusso"
 
-#: ../plugin/plugin.py:216
 msgid "Auto turn on subtitles"
 msgstr "Attiva automaticamente i sottotitoli"
 
-#: ../plugin/plugin.py:217
 msgid "Automatically turn on subtitles if available."
 msgstr "Attiva automaticamente i sottotitoli, se disponibili"
 
-#: ../plugin/plugin.py:188
 msgid "Buffer duration"
 msgstr "Durata del buffer"
 
-#: ../plugin/plugin.py:186
 msgid "Buffer size"
 msgstr "Dimensione buffer"
 
-#: ../plugin/plugin.py:158
-msgid "Cancel"
-msgstr "Annulla"
+msgid "Choose whether DTS / DTS-HD sound tracks should be transcoded to Dolby Digital or Dolby Digital +."
+msgstr "Scegli se le tracce audio DTS / DTS-HD devono essere transcodificate in Dolby Digital o Dolby Digital +."
 
-#: ../plugin/plugin.py:222
+msgid "Choose whether Dolby TrueHD sound tracks should be transcoded to Dolby Digital or Dolby Digital +."
+msgstr "Scegli se le tracce audio Dolby TrueHD devono essere transcodificate in Dolby Digital o Dolby Digital +."
+
+msgid "Choose whether HE-AAC sound tracks should be transcoded to AAC-LC."
+msgstr "Scegli se le tracce audio HE-AAC devono essere transcodificate in AAC-LC."
+
 msgid "Connection speed"
 msgstr "Velocità di connessione"
 
-#: ../plugin/plugin.py:200
+msgid "DTS / DTS-HD transcoding"
+msgstr "Transcodifica DTS / DTS-HD"
+
 msgid "DTS software decoding"
 msgstr "Decodifica DTS via software"
 
-#: ../plugin/plugin.py:318
+msgid "Debug"
+msgstr "Debug"
+
 msgid "Detecting exteplayer3 player ..."
 msgstr "Rilevamento del player exteplayer3 ..."
 
-#: ../plugin/plugin.py:315
 msgid "Detecting gstreamer player ..."
 msgstr "Rilevamento del player gstreamer ..."
 
-#: ../plugin/plugin.py:196
+msgid "Dolby Digital"
+msgstr "Dolby Digital"
+
+msgid "Dolby Digital +"
+msgstr "Dolby Digital +"
+
+msgid "Dolby TrueHD transcoding"
+msgstr "Transcodifica Dolby TrueHD"
+
 msgid "EAC3 software decoding"
 msgstr "Decodifica EAC3 via software"
 
-#: ../plugin/plugin.py:184
 msgid "Embedded subtitles"
 msgstr "Sottotitoli incorporati"
 
-#: ../plugin/plugin.py:246
+msgid "Enable AC3+ passthrough fix"
+msgstr "Attiva la correzione passthrough AC3+"
+
+msgid "Enables AC3+ passthrough fix for Vu+ Ultimo4K / Duo4KSE."
+msgstr "Attiva la correzione passthrough AC3+ per Vu+ Ultimo4K / Duo4KSE."
+
 msgid "Enigma2 playback system"
 msgstr "Modalità di riproduzione"
 
-#: ../plugin/plugin.py:271
 msgid ""
 "Enigma2 playback system was changed and Enigma2 should be restarted\n"
 "\n"
@@ -91,205 +116,203 @@ msgstr ""
 "\n"
 "Vuoi farlo ora?"
 
-#: ../plugin/plugin.py:231
 msgid "ExtEplayer3"
 msgstr "ExtEplayer3"
 
-#: ../plugin/plugin.py:237
+msgid "Forced only"
+msgstr "Solo forzati"
+
+msgid "Forced only: an embedded forced track (foreign language parts) in the language of the audio track or of the preferred audio languages."
+msgstr "Solo forzati: una traccia forzata incorporata (parti in lingua straniera) nella lingua della traccia audio o delle lingue audio preferite."
+
+#. TRANSLATORS: %s is the name of the missing GStreamer plugin
+#, c-format
+msgid "GStreamer plugin %s is not available!"
+msgstr "Il plugin GStreamer %s non è disponibile!"
+
 msgid "GstPlayer"
 msgstr "Player Gst"
 
-#: ../plugin/plugin.py:218
+msgid "HE-AAC transcoding"
+msgstr "Transcodifica HE-AAC"
+
 msgid "HLS Explorer"
 msgstr "Ricerca HLS"
 
-#: ../plugin/plugin.py:208
-msgid "LPCM injection"
-msgstr "Usa LPCM (6 Canali Surround)"
+msgid "HLS default audio only"
+msgstr "HLS: solo traccia audio predefinita"
 
-#: ../plugin/plugin.py:202
+msgid "HLS quality"
+msgstr "Qualità HLS"
+
+msgid "Highest"
+msgstr "Massima"
+
+msgid "LPCM injection"
+msgstr "Iniezione LPCM"
+
+msgid "Lowest"
+msgstr "Minima"
+
 msgid "MP3 software decoding"
 msgstr "Decodifica MP3 via software"
 
-#: ../plugin/plugin.py:159
-msgid "Ok"
-msgstr "Ok"
+msgid "No"
+msgstr "No"
 
-#: ../plugin/plugin.py:408
+msgid "Offer only the default audio track of a HLS stream instead of all of its languages."
+msgstr "Offri solo la traccia audio predefinita di un flusso HLS invece di tutte le sue lingue."
+
 msgid "Play with ServiceExtEplayer3"
 msgstr "Riproduci con ExtEplayer3"
 
-#: ../plugin/plugin.py:410
 msgid "Play with ServiceGstPlayer"
 msgstr "Riproduci con il player gst"
 
-#: ../plugin/plugin.py:249
 msgid "Player"
 msgstr "Player"
 
-#: ../plugin/plugin.py:210
 msgid "RTMP protocol implementation"
 msgstr "Implementazione del protocollo RTMP"
 
-#: ../plugin/plugin.py:183
+msgid "Resolving the stream address failed"
+msgstr "Risoluzione dell'indirizzo del flusso non riuscita"
+
 msgid "Select sink which you want to use."
 msgstr "Seleziona il recipiente che desideri utilizzare"
 
-#: ../plugin/plugin.py:247
+msgid "Select the delay that will be used for AC3+ Passthrough fix."
+msgstr "Seleziona il ritardo usato per la correzione passthrough AC3+."
+
 msgid "Select the player which will be used for Enigma2 playback."
 msgstr "Seleziona il player da utilizzare per la riproduzione."
 
-#: ../plugin/plugin.py:250
 msgid "Select the player which will be used in serviceapp for Enigma2 playback."
 msgstr "Seleziona il player che verrà utilizzato in ServiceApp per la riproduzione."
 
-#: ../plugin/plugin.py:155 ../plugin/plugin.py:390 ../plugin/plugin.py:406
-#: ../plugin/plugin.py:408 ../plugin/plugin.py:410
 msgid "ServiceApp"
-msgstr "ServiceApp: gestione dei player"
+msgstr "ServiceApp"
 
-#: ../plugin/plugin.py:263
+msgid "ServiceApp - player check"
+msgstr "ServiceApp - verifica dei player"
+
 #, python-format
 msgid "ServiceExtEplayer3 (%s)"
 msgstr "Servizio ExtEplayer3 (%s)"
 
-#: ../plugin/plugin.py:260
 #, python-format
 msgid "ServiceGstPlayer (%s)"
 msgstr "Servizio GstPlayer (%s)"
 
-#: ../plugin/plugin.py:252
 #, python-format
 msgid "ServiceMp3 (%s)"
 msgstr "Servizio Mp3 (%s)"
 
-#: ../plugin/plugin.py:189
 msgid "Set buffer duration in seconds."
 msgstr "Imposta la durata del buffer in secondi"
 
-#: ../plugin/plugin.py:187
 msgid "Set buffer size in kilobytes."
 msgstr "Imposta la dimensione del buffer in kilobyte"
 
-#: ../plugin/plugin.py:223
 msgid "Set connection speed in kb/s, according to which you want to have streams auto-selected"
 msgstr "Imposta la velocità di connessione in Kb/s in modo che i flussi vengano selezionati automaticamente"
 
-#: ../plugin/plugin.py:211
 msgid "Set which RTMP protocol implementation will be used for playback of RTMP streams"
 msgstr "Impostare quale implementazione del protocollo RTMP verrà utilizzata per la riproduzione di flussi RTMP"
 
-#: ../plugin/plugin.py:182
 msgid "Sink"
 msgstr "Recipiente"
 
-#: ../plugin/plugin.py:209
 msgid "Software decoder use LPCM for injection (otherwise wav PCM will be used)"
 msgstr "Il software del decoder userà LPCM (altrimenti sarà usata PCM)"
 
-#: ../plugin/plugin.py:206
 msgid "Stereo downmix"
 msgstr "Miscelazione stereo"
 
-#: ../plugin/plugin.py:295
 msgid "Stop playing this movie?"
 msgstr "Arrestare la riproduzione?"
 
-#: ../plugin/plugin.py:68
 msgid "To AAC ADTS"
 msgstr "In AAC ADTS"
 
-#: ../plugin/plugin.py:68
 msgid "To AAC LATM"
 msgstr "In AAC LATM"
 
-#: ../plugin/plugin.py:195
 msgid "Turn on AAC software decoding."
 msgstr "Attiva la decodifica AAC via software"
 
-#: ../plugin/plugin.py:199
 msgid "Turn on AC3 software decoding."
 msgstr "Attiva la decodifica AC3 via software"
 
-#: ../plugin/plugin.py:201
 msgid "Turn on DTS software decoding."
 msgstr "Attiva la decodifica DTS via software"
 
-#: ../plugin/plugin.py:197
 msgid "Turn on EAC3 software decoding."
 msgstr "Attiva la decodifica EAC3 via software"
 
-#: ../plugin/plugin.py:203
 msgid "Turn on MP3 software decoding."
 msgstr "Attiva la decodifica MP3 via software"
 
-#: ../plugin/plugin.py:205
 msgid "Turn on WMA1, WMA2, WMA/PRO software decoding."
 msgstr "Attivare la decodifica via software per WMA1, WMA2, WMA / PRO"
 
-#: ../plugin/plugin.py:221
 msgid "Turn on auto-selection of streams according to set Connection speed."
 msgstr "Attiva la selezione automatica dei flussi in base alla velocità di connessione impostata."
 
-#: ../plugin/plugin.py:207
+msgid "Turn on debug messages"
+msgstr "Attiva i messaggi di debug"
+
 msgid "Turn on downmix to stereo, when software decoding is in use"
 msgstr "Attiva la miscelazione in stereo quando è in uso la decodifica del software"
 
-#: ../plugin/plugin.py:219
 msgid "Turn on explorer to retrieve different quality streams from HLS variant playlist and select them via subservices."
 msgstr "Attiva per recuperare flussi di qualità diverse dalla playlist HLS e selezionali attraverso i sottoservizi."
 
-#: ../plugin/plugin.py:185
 msgid "Turn on the embedded subtitles support."
 msgstr "Attiva il supporto per i sottotitoli incorporati"
 
-#: ../plugin/plugin.py:204
+msgid "Variant of a HLS or DASH stream the player picks: Auto and Highest play the best one, Lowest the smallest."
+msgstr "Variante di un flusso HLS o DASH scelta dal player: Auto e Massima riproducono la migliore, Minima la più piccola."
+
 msgid "WMA software decoding"
 msgstr "Decodifica WMA via software"
 
-#: ../plugin/plugin.py:31
+msgid "Yes"
+msgstr "Sì"
+
 msgid "experimental"
 msgstr "sperimentale"
 
-#: ../plugin/plugin.py:33
 msgid "exteplayer3"
 msgstr "exteplayer3"
 
-# msgstr "app gestione servizi"
-#: ../plugin/plugin.py:50 ../plugin/plugin.py:51 ../plugin/plugin.py:53
-#: ../plugin/plugin.py:62 ../plugin/plugin.py:69 ../plugin/plugin.py:70
-#: ../plugin/plugin.py:71 ../plugin/plugin.py:72 ../plugin/plugin.py:73
-#: ../plugin/plugin.py:74 ../plugin/plugin.py:75
-msgid "false"
-msgstr "falso"
+msgid "exteplayer3 did not accept its options (exit code 1)"
+msgstr "exteplayer3 non ha accettato le sue opzioni (codice di uscita 1)"
 
-#: ../plugin/plugin.py:33
+#. TRANSLATORS: a forced subtitle track (only the foreign language parts)
+msgid "forced"
+msgstr "forzati"
+
 msgid "gstplayer"
 msgstr "player gst"
 
-#: ../plugin/plugin.py:232 ../plugin/plugin.py:238
 msgid "not installed"
 msgstr "non installato"
 
-#: ../plugin/plugin.py:68
-msgid "off"
-msgstr "spento"
-
-#: ../plugin/plugin.py:28 ../plugin/plugin.py:41
 msgid "original"
-msgstr "predefinita"
+msgstr "originale"
 
-#: ../plugin/plugin.py:41
+#. TRANSLATORS: %d is the number of the signal that ended the player (11 SIGSEGV, 9 SIGKILL)
+#, c-format
+msgid "player ended by signal %d"
+msgstr "Il player è terminato con il segnale %d"
+
 msgid "serviceapp"
 msgstr "ServiceApp"
 
-#: ../plugin/plugin.py:406
 msgid "setup player framework"
 msgstr "imposta la struttura del player"
 
-#: ../plugin/plugin.py:50 ../plugin/plugin.py:51 ../plugin/plugin.py:53
-#: ../plugin/plugin.py:62 ../plugin/plugin.py:69 ../plugin/plugin.py:70
-#: ../plugin/plugin.py:71 ../plugin/plugin.py:72 ../plugin/plugin.py:73
-#: ../plugin/plugin.py:74 ../plugin/plugin.py:75
-msgid "true"
-msgstr "vero"
+#, python-format
+msgid "version %s"
+msgstr "versione %s"

@@ -1,4 +1,4 @@
-AC_INIT([serviceapp], [0.1], [mx3ldev@gmail.com])
+AC_INIT([serviceapp], [0.6], [mx3ldev@gmail.com])
 AM_INIT_AUTOMAKE([subdir-objects foreign dist-bzip2 no-define tar-pax])
 AC_CONFIG_MACRO_DIR([m4])
 LT_INIT
@@ -73,7 +73,36 @@ AC_LINK_IFELSE(
         AC_DEFINE(OPENPLI_ISERVICE_VERSION, 1)
     ])
 
-AC_PATH_PROG(MSGFMT, msgfmt, AC_MSG_ERROR(Could not find msgfmt))
+dnl live bit rate (sVideoBitrate / sAudioBitrate): enigma2 of OpenViX and
+dnl BlackHole has it, openATV and OpenPLi not
+AC_MSG_CHECKING([for sVideoBitrate in iservice.h])
+AC_COMPILE_IFELSE(
+    [AC_LANG_PROGRAM([#include <enigma2/lib/service/iservice.h>],
+        [int w = iServiceInformation::sVideoBitrate + iServiceInformation::sAudioBitrate; (void)w;])
+    ],[
+        AC_MSG_RESULT([yes])
+        AC_DEFINE([HAVE_SERVICE_BITRATE])
+    ],[
+        AC_MSG_RESULT([no])
+    ])
+
+dnl title of a subtitle track (iSubtitleOutput::SubtitleTrack::title):
+dnl enigma2 of openATV has it, OpenBH not
+AC_MSG_CHECKING([for SubtitleTrack title in iservice.h])
+AC_COMPILE_IFELSE(
+    [AC_LANG_PROGRAM([#include <enigma2/lib/service/iservice.h>],
+        [iSubtitleOutput::SubtitleTrack t; t.title = "x";])
+    ],[
+        AC_MSG_RESULT([yes])
+        AC_DEFINE([HAVE_SUBTITLE_TRACK_TITLE])
+    ],[
+        AC_MSG_RESULT([no])
+    ])
+
+AC_PATH_PROG(MSGFMT, msgfmt, no)
+if test "$MSGFMT" = no; then
+    AC_MSG_ERROR([msgfmt not found, install gettext])
+fi
 
 CXXFLAGS="$SAVE_CXXFLAGS"
 LDFLAGS="$SAVE_LDFLAGS"
