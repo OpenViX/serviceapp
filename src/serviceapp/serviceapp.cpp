@@ -1669,6 +1669,19 @@ RESULT eServiceApp::selectTrack(unsigned int i) {
 	return 0;
 }
 
+/* the channels of a layout name: "5.1" 6, "7.1" 8, "mono" 1, "stereo" 2;
+ * 0 for a name that does not say it */
+static int layoutChannels(const std::string& layout) {
+	if (layout == "mono")
+		return 1;
+	if (layout == "stereo")
+		return 2;
+	int main_ch = 0, lfe = 0;
+	if (sscanf(layout.c_str(), "%d.%d", &main_ch, &lfe) == 2 && main_ch > 0 && lfe >= 0)
+		return main_ch + lfe;
+	return 0;
+}
+
 RESULT eServiceApp::getTrackInfo(iAudioTrackInfo& trackInfo, unsigned int n) {
 	if (m_debug)
 		eDebug("eServiceApp::getTrackInfo = %d", n);
@@ -1700,11 +1713,16 @@ RESULT eServiceApp::getTrackInfo(iAudioTrackInfo& trackInfo, unsigned int n) {
 	if (!track.codec_name.empty()) {
 		desc = track.codec_name;
 	}
-	/* the layout the player names ("5.1(side)" -> "5.1"), else one from the channel count */
+	/* the layout the player names ("5.1(side)" -> "5.1"), else one from the
+	 * channel count. The layout is the one of the open; the channel count is
+	 * kept live (an ad break switching 5.1 to 2.0 on the same track, 7.1
+	 * DD+ that FFmpeg lists as 5.1): a layout with another count is not used. */
 	std::string layout = track.channel_layout;
 	size_t paren = layout.find('(');
 	if (paren != std::string::npos)
 		layout.erase(paren);
+	if (track.channels > 0 && layoutChannels(layout) != track.channels)
+		layout.clear();
 	if (!layout.empty() && isdigit((unsigned char)layout[0])) {
 		desc += " " + layout;
 	} else if (layout == "mono" || layout == "stereo") {
