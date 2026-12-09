@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: ServiceApp / enigma2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 02:02+0100\n"
-"PO-Revision-Date: 2025-04-13 10:51+0300\n"
+"POT-Creation-Date: 2026-12-09 17:47+0200\n"
+"PO-Revision-Date: 2026-12-09 18:32+0200\n"
 "Last-Translator: Orlandox\n"
 "Language-Team: Orlandox\n"
 "Language: fi\n"
@@ -11,25 +11,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.6\n"
-
-#, python-format
-msgid "%d millisecond"
-msgid_plural "%d milliseconds"
-msgstr[0] "%d millisekunti"
-msgstr[1] "%d millisekuntia"
+"X-Generator: Poedit 3.10\n"
 
 msgid "AAC software decoding"
 msgstr "AAC:n ohjelmistodekoodaus"
 
-msgid "AAC-LC"
-msgstr "AAC-LC"
-
 msgid "AC3 software decoding"
 msgstr "AC3:n ohjelmistodekoodaus"
-
-msgid "AC3+ Passthrough fix delay"
-msgstr "AC3+ -äänen läpivientikorjauksen viive"
 
 msgid "Auto"
 msgstr "Automaattinen"
@@ -91,12 +79,6 @@ msgstr "EAC3:n ohjelmistodekoodaus"
 msgid "Embedded subtitles"
 msgstr "Sulautetut tekstitykset"
 
-msgid "Enable AC3+ passthrough fix"
-msgstr "Ota AC3+ läpivientikorjaus käyttöön"
-
-msgid "Enables AC3+ passthrough fix for Vu+ Ultimo4K / Duo4KSE."
-msgstr "Ottaa käyttöön AC3+ läpivientikorjauksen Vu+ Ultimo4K / Duo4KSE -bokseille."
-
 msgid "Enigma2 playback system"
 msgstr "Enigma2-toistojärjestelmä"
 
@@ -156,11 +138,11 @@ msgstr "Ei"
 msgid "Offer only the default audio track of a HLS stream instead of all of its languages."
 msgstr "Tarjoa HLS-lähetyksestä vain oletusääniraita kaikkien kielten sijaan."
 
-msgid "Play with ServiceExtEplayer3"
-msgstr "Toista ServiceExtEplayer3:lla"
+msgid "Play with ExtePlayer3"
+msgstr "Toista ExtePlayer3:lla"
 
-msgid "Play with ServiceGstPlayer"
-msgstr "Toista ServiceGstPlayer:lla"
+msgid "Play with GstPlayer"
+msgstr "Toista GstPlayerilla"
 
 msgid "Player"
 msgstr "Soitin"
@@ -173,9 +155,6 @@ msgstr "Lähetyksen osoitteen selvittäminen epäonnistui"
 
 msgid "Select sink which you want to use."
 msgstr "Valitse upotus, jota haluat käyttää."
-
-msgid "Select the delay that will be used for AC3+ Passthrough fix."
-msgstr "Valitse viive, jota käytetään AC3+ läpiviennin korjauksessa."
 
 msgid "Select the player which will be used for Enigma2 playback."
 msgstr "Valitse soitin, jota käytetään Enigma2-toistoon."
@@ -298,7 +277,7 @@ msgstr "alkuperäinen"
 #. TRANSLATORS: %d is the number of the signal that ended the player (11 SIGSEGV, 9 SIGKILL)
 #, c-format
 msgid "player ended by signal %d"
-msgstr "Soitin päättyi signaaliin %d"
+msgstr "soitin päättyi signaalin %d vuoksi"
 
 msgid "serviceapp"
 msgstr "serviceapp"
